@@ -67,7 +67,7 @@ A complete, production-ready marketing experience that:
 | Layer | Package | Version |
 | --- | --- | --- |
 | Framework | Next.js (App Router, Turbopack) | 16.5 |
-| UI | React and React DOM | 19.3 |
+| UI | React JS and React DOM | 19.3 |
 | Language | TypeScript | 5.9 |
 | Styles | Tailwind CSS + `@tailwindcss/postcss` | 4.3 |
 | Motion | Framer Motion | 15 |
