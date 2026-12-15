@@ -43,56 +43,63 @@ export default function Faqs() {
   };
 
   return (
-    <section id="faqs" className="py-24">
+    <section id="faqs" className="py-16 sm:py-24">
       <div className="container">
         <div className="flex justify-center">
-          <Tag>Faqs</Tag>
+          <Tag>FAQs</Tag>
         </div>
-        <h2 className="mt-6 max-w-xl text-center text-6xl font-medium mx-auto">
+        <h2 className="mx-auto mt-6 max-w-xl text-center text-3xl font-medium text-balance sm:text-4xl md:text-5xl lg:text-6xl">
           Questions? We&apos;ve got{" "}
           <span className="text-lime-400">answers</span>
         </h2>
 
-        <div className="mt-12 mx-auto flex max-w-xl flex-col gap-6">
-          {faqs.map((faq, faqIndex) => (
-            <div
-              key={faq.question}
-              onClick={() => handleToggle(faqIndex)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleToggle(faqIndex);
-                }
-              }}
-              className="rounded-2xl border border-white/10 bg-neutral-900 p-6 cursor-pointer"
-            >
-              <div className="flex items-start justify-between">
-                <h3 className="m-0 font-medium">{faq.question}</h3>
-                <Plus
-                  size={30}
-                  className={twMerge(
-                    "feather feather-plus text-lime-400 flex-shrink-0 transition duration-300",
-                    selectedIndex === faqIndex && "rotate-45"
-                  )}
-                />
-              </div>
+        <div className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:mt-12 sm:gap-4">
+          {faqs.map((faq, faqIndex) => {
+            const isOpen = selectedIndex === faqIndex;
+            return (
+              <div
+                key={faq.question}
+                className="rounded-2xl border border-white/10 bg-neutral-900 transition-colors hover:border-white/20"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleToggle(faqIndex)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${faqIndex}`}
+                  className="flex w-full items-start justify-between gap-4 p-5 text-left sm:p-6"
+                >
+                  <h3 className="text-base font-medium sm:text-lg">
+                    {faq.question}
+                  </h3>
+                  <Plus
+                    size={24}
+                    aria-hidden="true"
+                    className={twMerge(
+                      "flex-shrink-0 text-lime-400 transition duration-300",
+                      isOpen && "rotate-45"
+                    )}
+                  />
+                </button>
 
-              <AnimatePresence>
-                {selectedIndex === faqIndex && (
-                  <motion.div
-                    initial={{ height: 0, marginTop: 0 }}
-                    animate={{ height: "auto", marginTop: 24 }}
-                    exit={{ height: 0, marginTop: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="text-white/50">{faq.answer}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-answer-${faqIndex}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 pb-5 text-sm text-white/60 sm:px-6 sm:pb-6 sm:text-base">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

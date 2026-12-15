@@ -1,30 +1,123 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
 
-/* Hide scrollbar globally without affecting scroll functionality */
-
-/* For WebKit browsers (Chrome, Safari, Edge) */
-*::-webkit-scrollbar {
-    display: none;
-}
-
-/* For Firefox */
-* {
-    scrollbar-width: none;
-    /* hides scrollbar but keeps scroll functionality */
-}
-
-/* For IE, Edge Legacy */
-* {
-    -ms-overflow-style: none;
-}
-
-/* Small-screen type scale: reduce root font-size for better fit on small devices */
-@media (max-width: 767px) {
-
-    /* 15px base (93.75% of 16px) — reduces rem-based type slightly */
+@layer base {
+    /* Anchor links land below the sticky header instead of under it. */
     html {
-        font-size: 15px;
+        scroll-padding-top: 6rem;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    /* One visible focus ring for keyboard users, everywhere. */
+    :focus-visible {
+        outline: 2px solid theme("colors.lime.400");
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: theme("colors.lime.400");
+        color: theme("colors.neutral.950");
+    }
+
+    /*
+     * Hide scrollbars on every screen and in every browser.
+     * Scrolling itself is untouched: wheel, touch, keyboard, drag and
+     * programmatic scrolling all keep working. Only the visible bar goes.
+     */
+    * {
+        /* Firefox, and Chromium 121+ */
+        scrollbar-width: none;
+        /* Old Edge and IE */
+        -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+        /* Chrome, Edge, Safari, Opera */
+        display: none;
+        width: 0;
+        height: 0;
+    }
+}
+
+/* Lenis smooth scroll (from lenis/dist/lenis.css, kept here so there is one stylesheet) */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+    transition-property: overflow;
+    transition-duration: 1ms;
+    transition-behavior: allow-discrete;
+}
+
+/* Looping marquees (transform only, pausable on hover) */
+@keyframes marquee-x {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes marquee-y {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, -50%, 0);
+    }
+}
+
+.marquee-x {
+    animation: marquee-x 10s linear infinite;
+}
+
+.marquee-y {
+    animation: marquee-y 20s linear infinite;
+}
+
+.marquee-y-reverse {
+    animation-direction: reverse;
+}
+
+/* Hover or keyboard focus inside the frame pauses the loop. */
+.marquee-pause:hover .marquee-anim,
+.marquee-pause:focus-within .marquee-anim {
+    animation-play-state: paused;
+}
+
+/* Respect the system "reduce motion" setting for CSS-driven motion too. */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-x,
+    .marquee-y {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

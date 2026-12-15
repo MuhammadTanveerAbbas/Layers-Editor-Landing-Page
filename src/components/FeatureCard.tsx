@@ -12,14 +12,18 @@ const FeatureCard = (props: {
     return (
         <div
             className={twMerge(
-                "bg-neutral-900 border border-white/10 p-6 rounded-3xl cursor-pointer",
+                "h-full rounded-2xl border border-white/10 bg-neutral-900 p-5 transition-colors duration-300 hover:border-white/20 sm:rounded-3xl sm:p-6",
                 className
             )}
         >
-            <div className="aspect-video ">{children}</div>
+            {children}
             <div>
-                <h3 className="text-3xl font-medium mt-6 ">{title}</h3>
-                <p className="text-white/50 mt-2">{description}</p>
+                <h3 className="mt-5 text-2xl font-medium text-balance sm:mt-6 sm:text-3xl">
+                    {title}
+                </h3>
+                <p className="mt-2 text-sm text-white/50 sm:text-base">
+                    {description}
+                </p>
             </div>
         </div>
     );

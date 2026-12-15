@@ -1,5 +1,3 @@
-"use client";
-
 import quantumLogo from "@/assets/images/quantum.svg";
 import acmeLogo from "@/assets/images/acme-corp.svg";
 import echoValleyLogo from "@/assets/images/echo-valley.svg";
@@ -9,7 +7,6 @@ import apexLogo from "@/assets/images/apex.svg";
 import celestialLogo from "@/assets/images/celestial.svg";
 import twiceLogo from "@/assets/images/twice.svg";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import React from "react";
 
 const logos = [
@@ -25,31 +22,26 @@ const logos = [
 
 export default function LogoTicker() {
   return (
-    <section className="py-24 overflow-x-clip">
+    <section className="overflow-x-clip py-16 sm:py-24">
       <div className="container">
-        <h3 className="text-center text-white/50 text-xl">
+        <h2 className="text-center text-base text-white/50">
           Already chosen by these market leaders
-        </h3>
-        <div className="relative mt-12 overflow-hidden h-[60px] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <motion.div
-            animate={{ x: "-50%" }}
-            transition={{ duration: 10, ease: "linear", repeat: Infinity }}
-            className="flex gap-24 pr-24 items-center h-full"
-          >
+        </h2>
+        <div className="marquee-pause relative mt-8 h-[52px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:mt-12 sm:h-[60px]">
+          <div className="marquee-x marquee-anim flex h-full items-center gap-12 pr-12 sm:gap-24 sm:pr-24">
             {Array.from({ length: 2 }).map((_, i) => (
               <React.Fragment key={i}>
                 {logos.map(({ name, image }) => (
                   <Image
                     key={`${name}-${i}`}
                     src={image}
-                    alt={name}
-                    className="h-10 w-auto object-contain"
-                    priority
+                    alt={i === 0 ? name : ""}
+                    className="h-8 w-auto shrink-0 object-contain sm:h-10"
                   />
                 ))}
               </React.Fragment>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,9 @@
 "use client";
 
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import Image from "next/image";
 import { type IntegrationsType } from "@/sections/Integrations";
 import { twMerge } from "tailwind-merge";
-import { motion } from "framer-motion";
 
 const IntegrationColumn = (props: {
     integrations: IntegrationsType;
@@ -13,45 +12,39 @@ const IntegrationColumn = (props: {
 }) => {
     const { integrations, className, reverse } = props;
     return (
-        <motion.div
-            initial={{
-                y: reverse ? "-50%" : 0,
-            }}
-            animate={{
-                y: reverse ? 0 : "-50%",
-            }}
-            transition={{
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-            }}
-            className={twMerge("flex flex-col gap-4 pb-4", className)}
+        <div
+            className={twMerge(
+                "marquee-y marquee-anim flex flex-col gap-4 pb-4",
+                reverse && "marquee-y-reverse",
+                className
+            )}
         >
-            {Array.from({ length: 2 }).map((_, i) => (
-                <Fragment key={i}>
+            {Array.from({ length: 2 }).map((_, copyIndex) => (
+                <Fragment key={copyIndex}>
                     {integrations.map((integration) => (
                         <div
                             key={integration.name}
-                            className="bg-neutral-900 border border-white/10 rounded-3xl p-6 "
+                            aria-hidden={copyIndex === 1 ? "true" : undefined}
+                            className="rounded-2xl border border-white/10 bg-neutral-900 p-5 transition-colors hover:border-white/25 sm:rounded-3xl sm:p-6"
                         >
                             <div className="flex justify-center">
                                 <Image
-                                    className="size-24"
+                                    className="size-14 object-contain sm:size-20"
                                     src={integration.icon}
-                                    alt={`${integration.name}-icon`}
+                                    alt={`${integration.name} icon`}
                                 />
                             </div>
-                            <h3 className="text-3xl text-center mt-6 ">
+                            <h3 className="mt-4 text-center text-xl sm:mt-6 sm:text-2xl">
                                 {integration.name}
                             </h3>
-                            <p className="text-center text-white/50 mt-2 ">
+                            <p className="mt-1 text-center text-sm text-white/50 sm:mt-2 sm:text-base">
                                 {integration.description}
                             </p>
                         </div>
                     ))}
                 </Fragment>
             ))}
-        </motion.div>
+        </div>
     );
 };
 

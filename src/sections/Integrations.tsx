@@ -44,22 +44,23 @@ export type IntegrationsType = typeof integrations;
 
 export default function Integrations() {
   return (
-    <section id="integrations" className="py-24 overflow-hidden">
+    <section id="integrations" className="overflow-hidden py-16 sm:py-24">
       <div className="container">
         <div className="grid items-center lg:grid-cols-2 lg:gap-16">
           <div>
-            <Tag>Integration</Tag>
-            <h2 className="mt-6 text-6xl font-medium">
+            <Tag>Integrations</Tag>
+            <h2 className="mt-6 text-3xl font-medium text-balance sm:text-4xl md:text-5xl lg:text-6xl">
               Plays well with <span className="text-lime-400">others</span>
             </h2>
 
-            <p className="mt-4 text-lg text-white/50">
-              Layers seamessly connects with your favourite tools and platforms.
-              It&apos;s easy to plug into any workflow and collaborate platforms.
+            <p className="mt-4 text-base text-white/60 sm:text-lg">
+              Layers seamlessly connects with your favourite tools and
+              platforms. It&apos;s easy to plug into any workflow and
+              collaborate with your team.
             </p>
           </div>
           <div>
-            <div className="lg:mt-0 mt-8 grid h-[400px] lg:h-[800px] gap-4 overflow-hidden md:grid-cols-2 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+            <div className="marquee-pause mt-8 grid h-[340px] gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] sm:h-[420px] md:grid-cols-2 lg:mt-0 lg:h-[760px]">
               <IntegrationColumn integrations={integrations} />
               <IntegrationColumn
                 integrations={integrations.slice().reverse()}

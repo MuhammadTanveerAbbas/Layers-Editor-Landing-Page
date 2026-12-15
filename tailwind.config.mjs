@@ -1,6 +1,5 @@
-import type { Config } from "tailwindcss";
-
-const config: Config = {
+/** @type {import("tailwindcss").Config} */
+const config = {
     content: [
         "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
         "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -15,14 +14,17 @@ const config: Config = {
                 md: "2rem",
                 lg: "4rem",
             },
+            // Keep long lines readable on very wide screens.
+            screens: {
+                sm: "640px",
+                md: "768px",
+                lg: "1024px",
+                xl: "1280px",
+                "2xl": "1280px",
+            },
         },
         fontFamily: {
             sans: ["var(--font-inter)", "sans-serif"],
-        },
-        screens: {
-            sm: "375px",
-            md: "768px",
-            lg: "1200px",
         },
     },
     plugins: [],
