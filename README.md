@@ -1,8 +1,68 @@
-# Layers Editor landing page
+<div align="center">
+  <img src="src/assets/images/logo.svg" alt="Layers Editor Logo" width="150" height="80" />
+</div>
 
-A one page marketing site for **Layers**, a design editor. The page is built with the Next.js App Router and Tailwind CSS, and it is made to read well from a 320px phone up to a wide desktop.
+<div align="center">
+  <h1 align="center">Layers Editor ✏️ Landing Page 🌐</h1>
+  <p align="center">
+    A modern, feature-rich <strong>design editor marketing site</strong> crafted with precision to deliver a polished, interactive browsing experience.
+  </p>
+  <div align="center">
+    <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=for-the-badge" height="40" alt="Next.js logo" />
+    <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black&style=for-the-badge" height="40" alt="React logo" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge" height="40" alt="TypeScript logo" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=black&style=for-the-badge" height="40" alt="Tailwind CSS logo" />
+    <img src="https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white&style=for-the-badge" height="40" alt="Framer Motion logo" />
+  </div>
+</div>
 
-## Stack
+---
+
+### 🧠 What is it
+
+**Layers Editor** is a one-page marketing site for **Layers**, a collaborative design editor. It showcases the product's features, collaboration tools, and developer handoff capabilities through a rich, interactive layout that reads well from a 320px phone up to a wide desktop.
+
+---
+
+### 💡 Why it is
+
+Design tools live or die by their first impression. **Layers** needed a landing page that reflects the quality of the product itself: smooth, precise, and visually compelling. This site delivers that through scroll-driven animations, interactive previews, and a clean typographic hierarchy.
+
+---
+
+### ⚙️ What is the Problem
+
+Most design tool landing pages:
+- Feel static and fail to demonstrate the product interactively
+- Lack responsive polish across the full range of device sizes
+- Miss accessibility fundamentals like keyboard navigation and reduced motion support
+
+---
+
+### 🧩 What is the Solution
+
+**Layers Editor Landing Page** introduces:
+- 🎨 **Interactive editor preview** in the Hero with live layer selection and a properties panel
+- ⌨️ **Keyboard-reactive feature card** that responds to `Shift`, `Alt` and `C` key presses
+- 🖱️ **Animated nav underline** that springs between links on hover and focus
+- 📜 **Scroll-driven text reveal** in the Introduction section powered by Framer Motion
+- 🔁 **Pausable marquees** for the logo ticker, integrations carousel and CTA band
+- 📤 **Export tabs** (CSS, JSON, React) with click and arrow-key support in the Handoff section
+- ♿ **Full accessibility** with skip link, `aria-expanded` states, focus rings and reduced-motion support
+
+---
+
+### 🚀 Result
+
+A complete, production-ready marketing experience that:
+- Demonstrates the editor's capabilities without opening the app
+- Engages visitors with smooth, purposeful animations
+- Works flawlessly across every screen size from 320px to 1440px
+- Meets WCAG 2.5.8 (AA) touch target requirements throughout
+
+---
+
+### 🛠️ Technology Used
 
 | Layer | Package | Version |
 | --- | --- | --- |
@@ -14,111 +74,86 @@ A one page marketing site for **Layers**, a design editor. The page is built wit
 | Smooth scroll | Lenis | 1.3 |
 | Icons | lucide-react | 1.91 |
 
-TypeScript stays on 5.9 on purpose. `eslint-config-next@16` declares a peer range of `typescript >=4.8.4 <6.1.0`, so TypeScript 7 is not supported by the lint stack yet.
+**Package manager:** pnpm
 
-The project uses **pnpm** (`pnpm-lock.yaml`). `package-lock.json` was removed so there is only one lockfile.
+---
 
-## Run it
+### ⚡ Getting Started
 
-```bash
-pnpm install
-pnpm dev
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/muhammadtanveerabbas/layers-editor-landing-page.git
+   cd layers-editor-landing-page
+   ```
 
-Open the URL the dev server prints. If port 3000 is busy, Next.js picks the next free port, for example http://localhost:3001.
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   pnpm dev
+   ```
+
+4. **Access the app**
+   Visit **[http://localhost:3000](http://localhost:3000)** in your browser. If port 3000 is busy, Next.js picks the next free port.
 
 ```bash
 pnpm build          # production build
 pnpm start          # serve the production build
-pnpm lint           # ESLint, flat config in eslint.config.mjs
-pnpm exec tsc --noEmit # type check only
+pnpm lint           # ESLint flat config
+pnpm exec tsc --noEmit  # type check only
 ```
 
-`tailwind.config.mjs` holds the container padding, the 1280px max width and the font family. `src/app/globals.css` loads it with `@config`, so delete that line if the config is ever folded into CSS. The config is `.mjs` on purpose: Node treats it as an ES module without a `MODULE_TYPELESS_PACKAGE_JSON` warning.
+---
 
-## The page
+### 📄 Page Sections
 
 Top to bottom:
 
-1. **Navbar**: sticky, a pill on desktop, a menu button on phones.
-2. **Hero**: headline, email signup, and an interactive editor preview with layers, tools, presence and a properties panel.
-3. **Logo ticker**: a looping strip of customer logos.
-4. **Features**: three feature cards and a row of capability tags, four up and three down.
-5. **Collaboration**: comment pins on a canvas with a thread beside them.
-6. **Introduction**: a scroll driven text reveal.
-7. **Workflow**: Design, Prototype, Share, in one panel.
-8. **Manifesto**: a short type-led statement.
-9. **Who it's for**: one row each for designers, developers, product teams and marketers.
-10. **Handoff**: export tabs (CSS, JSON, React) beside the case for tokens.
-11. **The kit**: everything in the box, grouped by canvas, collaboration and handoff.
-12. **Integrations**: two looping columns of tool cards.
-13. **FAQs**: an accordion, one answer open at a time.
-14. **Call to action**: a wide marquee band that links to the signup form.
-15. **Footer**: brand, product and company links, and a back to top link.
+1. **Navbar** - sticky pill on desktop, hamburger menu on phones
+2. **Hero** - headline, email signup, interactive editor preview with layers, tools, presence and properties panel
+3. **Logo Ticker** - looping strip of customer logos
+4. **Features** - three feature cards, a keyboard shortcut card and capability tags
+5. **Collaboration** - comment pins on a canvas with a live thread
+6. **Introduction** - scroll-driven text reveal
+7. **Workflow** - Design, Prototype, Share in one panel
+8. **Manifesto** - short type-led brand statement
+9. **Roles** - one row each for designers, developers, product teams and marketers
+10. **Handoff** - export tabs (CSS, JSON, React) beside the token case
+11. **The Kit** - everything in the box, grouped by canvas, collaboration and handoff
+12. **Integrations** - two looping columns of tool cards
+13. **FAQs** - accordion, one answer open at a time
+14. **Call to Action** - wide marquee band linking to the signup form
+15. **Footer** - brand, product and company links with a back-to-top link
 
-## Interactive details
+---
 
-- **Editor preview (Hero):** pick a layer in the left panel (or the chip strip on phones) and the lime selection box springs to the matching part of the canvas. The properties panel follows the same choice.
-- **Keyboard card (Features):** press `Shift`, `Alt` or `C` anywhere outside a text field and the matching key presses down.
-- **Nav underline:** the lime underline springs from link to link on hover or keyboard focus.
-- **Pausable marquees:** hovering or focusing the logo ticker and the integrations carousel pauses the loop. Hovering the CTA band slows it down.
-- **Export tabs (Handoff):** switch between CSS, JSON and React with click or arrow keys.
-- **Accordion (FAQs):** each question is a real button with `aria-expanded` and an animated answer.
-- **Custom cursor (Hero):** the section uses a small SVG cursor instead of the default arrow.
-
-## Responsive behaviour
-
-- Mobile first. The breakpoints are Tailwind's defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280.
-- The content container is centred and capped at 1280px, with 1rem, 2rem and 4rem side padding.
-- Headings scale down to 30 to 36px on phones. Cards lose their inner padding and the integrations carousel gets shorter.
-- Checked in a real browser at 320, 360, 390, 414, 768, 820, 1024, 1280 and 1440 wide: no horizontal overflow, no clipped content and no overlapping blocks.
-- Touch targets: primary controls (menu button, signup form, call to action buttons) are at least 44px. Every other control is at least 24px, which meets WCAG 2.5.8 (AA). Inline text links in the footer keep their natural line height.
-- The decorative collaborator cursors in the hero stay inside the section, so they are never cut off at the edge.
-
-## Scrollbars and smooth scrolling
-
-Scrollbars are hidden on every screen and in every browser, but scrolling itself is untouched. Wheel, touch, keyboard, drag and programmatic scrolling all keep working. The rules live in `src/app/globals.css`:
-
-- `scrollbar-width: none` for Firefox and modern Chromium.
-- `::-webkit-scrollbar { display: none }` for Chrome, Edge, Safari and Opera.
-- `-ms-overflow-style: none` for old Edge and IE.
-
-Delete that block if you want visible scrollbars again.
-
-Smooth scrolling uses **Lenis**, mounted once in `src/app/layout.tsx` through `src/components/SmoothScroll.tsx`.
-
-- Anchor links are handled by Lenis (`anchors: true`).
-- `scroll-padding-top: 6rem` keeps targets below the sticky header.
-- Lenis respects `prefers-reduced-motion`: when the system asks for less motion, scrolling tracks the input device 1:1 and anchor jumps are instant.
-- Internal panels can opt out with `data-lenis-prevent`.
-
-## Accessibility
-
-- A skip link to the main content.
-- One visible `:focus-visible` ring, in lime, on every control.
-- Real buttons for menus, FAQ rows and layer picks, with labels and expanded states.
-- Decorative images and icons are hidden from screen readers, and avatars have real names as alt text.
-- Motion is reduced when the system asks for it, for both CSS and Framer Motion.
-- Body text uses at least 4.5:1 contrast on the dark ground.
-
-## Project structure
+### 📁 Project Structure
 
 ```
 src/
   app/           layout, page and global styles
   sections/      one file per page section
-  components/    shared pieces (Button, Tag, Key, Avatar, Pointer, FeatureCard,
-                 IntegrationColumn, MotionProvider, SmoothScroll)
+  components/    shared pieces (Button, Tag, Key, Avatar, Pointer,
+                 FeatureCard, IntegrationColumn, MotionProvider, SmoothScroll)
   assets/images/ logos, avatars and the custom cursor
-tailwind.config.mjs   container, max width and font family, loaded from globals.css
+tailwind.config.mjs   container, max width and font family
 eslint.config.mjs     ESLint flat config
 postcss.config.mjs    Tailwind PostCSS plugin
 next.config.js        Next configuration
-tsconfig.json         TypeScript, strict, with the @/* alias to src/*
+tsconfig.json         TypeScript strict config with @/* alias to src/*
 ```
 
-## Notes
+---
 
-- The email form confirms on the client only. There is no backend or mailing list yet.
-- The customer logos, avatars and integration cards are demo content.
-- Built from the Frontend Tribe Layers tutorial, extended and reworked. Original design and development by Muhammad Tanveer Abbas.
+### 📜 License
+
+Licensed under the **MIT License** open for personal, educational, and commercial use.
+
+---
+
+<div align="center">
+Designed and Developed with ✏️ by <strong>Muhammad Tanveer Abbas</strong> 🌟
+</div>
